@@ -27,20 +27,20 @@ workbox.core.clientsClaim();
  */
 self.__precacheManifest = [
   {
-    "url": "webpack-runtime-24ac9a8f12d115655626.js"
+    "url": "webpack-runtime-f6e4d592ed7635af211b.js"
   },
   {
     "url": "framework-90fdfa3a085ec7a4d293.js"
   },
   {
-    "url": "styles.129f90934d45c71986f6.css"
+    "url": "styles.50c9a41ea894c5cef683.css"
   },
   {
     "url": "app-0a3bc5a0d972182f4967.js"
   },
   {
     "url": "offline-plugin-app-shell-fallback/index.html",
-    "revision": "82f9f5e8aa3152fc076e2598064d6150"
+    "revision": "8b01684bfa077fa2d0b102bec7936676"
   },
   {
     "url": "manifest.webmanifest",
