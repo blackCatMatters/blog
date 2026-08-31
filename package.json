@@ -67,8 +67,8 @@
     "gatsby-remark-images": "^7.16.0",
     "gatsby-source-filesystem": "^5.16.0",
     "gatsby-transformer-sharp": "^5.16.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",
@@ -77,14 +77,15 @@
     "@babel/preset-typescript": "^7.27.0",
     "@commitlint/cli": "^19.8.0",
     "@commitlint/config-conventional": "^19.8.0",
+    "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "6.9.1",
-    "@testing-library/react": "^14.3.1",
+    "@testing-library/react": "^16.3.3",
     "@types/jest": "^29.5.14",
     "@types/node": "^22.20.1",
-    "@types/react": "^18.3.20",
-    "@types/react-dom": "^18.3.6",
-    "@typescript-eslint/eslint-plugin": "^8.67.0",
-    "@typescript-eslint/parser": "^8.67.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.5",
+    "@typescript-eslint/eslint-plugin": "^8.68.0",
+    "@typescript-eslint/parser": "^8.68.0",
     "autoprefixer": "^10.5.4",
     "babel-eslint": "^10.1.0",
     "babel-jest": "^29.7.0",
@@ -108,5 +109,9 @@
     "prettier-plugin-tailwindcss": "^0.6.11",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.8.3"
+  },
+  "resolutions": {
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.5"
   }
 }

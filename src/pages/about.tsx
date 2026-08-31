@@ -14,7 +14,7 @@ const AboutPage: React.FC<PageProps<Queries.AboutPageQuery>> = ({ data }) => {
     : null;
 
   return (
-    <PageLayout image={headerImage} title="About" heroSize="default">
+    <PageLayout image={headerImage} title="About">
       <div className="mx-auto max-w-3xl">
         <p className="text-lg leading-relaxed text-stone-600 dark:text-stone-300">
           Hi, I&apos;m Aude — a web developer, freelancer, and the person behind

@@ -12,7 +12,7 @@ const IndexPage: React.FC<PageProps<Queries.IndexPageQuery>> = ({ data }) => {
   const posts = data.allMdx.edges;
 
   return (
-    <PageLayout image={headerImage} heroSize="large">
+    <PageLayout image={headerImage}>
       <section className="mx-auto max-w-3xl text-center">
         <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-teal-700 dark:text-teal-300">
           A blog by a woman in tech

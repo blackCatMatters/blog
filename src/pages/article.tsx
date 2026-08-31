@@ -11,7 +11,7 @@ const BlogPage: React.FC<PageProps<Queries.BlogPageQuery>> = ({ data }) => {
     : null;
 
   return (
-    <PageLayout image={headerImage} title="Articles" heroSize="default">
+    <PageLayout image={headerImage} title="Articles">
       <div className="mx-auto max-w-3xl text-center">
         <p className="text-sm font-semibold uppercase tracking-wide text-teal-700 dark:text-teal-300">
           Archive

@@ -20,7 +20,6 @@ const BlogPostTemplate: React.FC<PageProps<Queries.BlogPostQuery>> = ({
     <PageLayout
       image={featuredImage}
       title={post?.frontmatter?.title ?? undefined}
-      heroSize="large"
     >
       <ProseContent>
         <header className="not-prose mb-10 border-b border-stone-200 pb-8 dark:border-stone-800">

@@ -6,7 +6,7 @@ import { PageFooter } from './PageFooter';
 interface PageLayoutProps {
   image?: IGatsbyImageData | null;
   title?: string;
-  heroSize?: 'default' | 'large' | 'none';
+  heroSize?: 'default' | 'none';
 }
 
 export const PageLayout: React.FC<React.PropsWithChildren<PageLayoutProps>> = ({
@@ -22,12 +22,7 @@ export const PageLayout: React.FC<React.PropsWithChildren<PageLayoutProps>> = ({
     <div className="flex min-h-screen flex-col">
       <PageHeader />
       {showHero && (
-        <div
-          className={[
-            'relative w-full overflow-hidden',
-            heroSize === 'large' ? 'h-64 sm:h-80' : 'h-44 sm:h-56',
-          ].join(' ')}
-        >
+        <div className="relative h-64 w-full overflow-hidden sm:h-80">
           <GatsbyImage
             image={heroImage}
             alt={title || 'Page hero image'}
