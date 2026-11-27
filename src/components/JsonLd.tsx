@@ -5,5 +5,10 @@ interface JsonLdProps {
 }
 
 export const JsonLd: React.FC<JsonLdProps> = ({ data }) => (
-  <script type="application/ld+json">{JSON.stringify(data)}</script>
+  <script
+    type="application/ld+json"
+    dangerouslySetInnerHTML={{
+      __html: JSON.stringify(data).replace(/</g, '\\u003c'),
+    }}
+  />
 );

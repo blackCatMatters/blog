@@ -1,12 +1,21 @@
 import React from 'react';
 
 const linkClassName =
-  'font-medium text-teal-700 underline decoration-teal-700/30 underline-offset-2 transition hover:decoration-teal-700 dark:text-teal-400 dark:decoration-teal-400/30 dark:hover:decoration-teal-400';
+  'font-medium text-accent-700 underline decoration-accent-700/30 underline-offset-2 transition hover:decoration-accent-700 dark:text-accent-300 dark:decoration-accent-300/30 dark:hover:decoration-accent-300';
 
 export const mdxComponents = {
-  a: (props: React.ComponentProps<'a'>) => (
-    <a {...props} className={linkClassName} />
-  ),
+  a: ({ className, href, ...props }: React.ComponentProps<'a'>) => {
+    const external = href?.startsWith('http');
+
+    return (
+      <a
+        href={href}
+        {...props}
+        className={[linkClassName, className].filter(Boolean).join(' ')}
+        {...(external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
+      />
+    );
+  },
 };
 
 export const ProseContent: React.FC<React.PropsWithChildren> = ({

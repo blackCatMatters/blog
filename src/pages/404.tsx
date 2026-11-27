@@ -7,7 +7,7 @@ const NotFoundPage: React.FC<PageProps> = () => {
   return (
     <PageLayout heroSize="none">
       <div className="mx-auto max-w-xl text-center">
-        <p className="text-sm font-semibold uppercase tracking-wide text-teal-700 dark:text-teal-300">
+        <p className="text-sm font-semibold uppercase tracking-wide text-accent-700 dark:text-accent-300">
           404
         </p>
         <h1 className="mt-3 font-serif text-4xl font-bold text-stone-900 dark:text-stone-50">
@@ -25,10 +25,7 @@ const NotFoundPage: React.FC<PageProps> = () => {
             .
           </p>
         )}
-        <Link
-          to="/"
-          className="mt-8 inline-flex rounded-full bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500"
-        >
+        <Link to="/" className="btn-primary mt-8">
           Back to home
         </Link>
       </div>

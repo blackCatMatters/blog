@@ -15,7 +15,7 @@ export const PageFooter: React.FC = () => {
             <div className="flex items-center gap-3">
               <StaticImage
                 src="../images/icon.png"
-                alt="BlackCatMatters logo"
+                alt=""
                 layout="fixed"
                 height={28}
                 width={28}
@@ -46,7 +46,7 @@ export const PageFooter: React.FC = () => {
                   <li key={nav.path}>
                     <Link
                       to={nav.path}
-                      className="text-sm text-stone-700 hover:text-teal-700 dark:text-stone-300 dark:hover:text-teal-300"
+                      className="text-sm text-stone-700 hover:text-accent-700 dark:text-stone-300 dark:hover:text-accent-300"
                     >
                       {nav.name}
                     </Link>
@@ -56,7 +56,7 @@ export const PageFooter: React.FC = () => {
             <li>
               <a
                 href="/rss.xml"
-                className="text-sm text-stone-700 hover:text-teal-700 dark:text-stone-300 dark:hover:text-teal-300"
+                className="text-sm text-stone-700 hover:text-accent-700 dark:text-stone-300 dark:hover:text-accent-300"
               >
                 RSS feed
               </a>

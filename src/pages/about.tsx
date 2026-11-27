@@ -3,6 +3,8 @@ import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 import * as React from 'react';
 import { CustomHead } from '../components/CustomHead';
 import { PageLayout } from '../components/PageLayout';
+import { useSiteMetadata } from '../hooks/use-site-metadata';
+import { absoluteUrl } from '../utils/url';
 
 const AboutPage: React.FC<PageProps<Queries.AboutPageQuery>> = ({ data }) => {
   const profileImage = data.profileImage
@@ -28,7 +30,7 @@ const AboutPage: React.FC<PageProps<Queries.AboutPageQuery>> = ({ data }) => {
             <div className="mx-auto w-48 shrink-0 overflow-hidden rounded-2xl border border-stone-200 shadow-sm dark:border-stone-800 sm:mx-0">
               <GatsbyImage
                 image={profileImage}
-                alt="Portrait of Aude Falco"
+                alt="Black cat illustration"
                 className="w-full"
               />
             </div>
@@ -59,34 +61,38 @@ export default AboutPage;
 
 export const query = graphql`
   query AboutPage {
-    profileImage: file(relativePath: { eq: "profile.jpg" }) {
+    profileImage: file(relativePath: { eq: "cat.jpg" }) {
       childImageSharp {
         gatsbyImageData(
           layout: CONSTRAINED
-          width: 400
-          quality: 90
+          width: 480
+          quality: 75
           placeholder: BLURRED
+          backgroundColor: "transparent"
         )
       }
     }
     headerImage: file(relativePath: { eq: "header.jpg" }) {
-      childImageSharp {
-        gatsbyImageData(quality: 90, width: 1920, layout: CONSTRAINED)
-      }
+      ...HeaderImage
     }
   }
 `;
 
-export const Head: HeadFC = () => (
-  <CustomHead
-    title="About | BlackCatMatters"
-    description="Meet Aude Falco — web developer, freelancer, and author of BlackCatMatters, writing about tech careers and software craft."
-    jsonLd={{
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      name: 'Aude Falco',
-      url: 'https://blog.blackcatmatters.com/about',
-      jobTitle: 'Web Developer',
-    }}
-  />
-);
+export const Head: HeadFC = () => {
+  const { siteUrl, author } = useSiteMetadata();
+
+  return (
+    <CustomHead
+      title="About | BlackCatMatters"
+      description="Meet Aude Falco — web developer, freelancer, and author of BlackCatMatters, writing about tech careers and software craft."
+      canonicalUrl={absoluteUrl(siteUrl, '/about')}
+      jsonLd={{
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: author || 'Aude Falco',
+        url: absoluteUrl(siteUrl, '/about'),
+        jobTitle: 'Web Developer',
+      }}
+    />
+  );
+};

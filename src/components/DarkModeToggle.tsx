@@ -1,28 +1,27 @@
 import React, { useEffect, useState } from 'react';
 
-export const DarkModeToggle: React.FC = () => {
-  const getInitialTheme = () => {
-    if (typeof window !== 'undefined') {
-      const savedTheme = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia(
-        '(prefers-color-scheme: dark)',
-      ).matches;
-      return savedTheme === 'dark' || (!savedTheme && prefersDark);
-    }
-    return false;
-  };
+const applyTheme = (isDark: boolean) => {
+  document.documentElement.classList.toggle('dark', isDark);
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+};
 
-  const [isDark, setIsDark] = useState(getInitialTheme);
+export const DarkModeToggle: React.FC = () => {
+  const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', isDark);
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
-  }, [isDark]);
+    setIsDark(document.documentElement.classList.contains('dark'));
+  }, []);
+
+  const toggleTheme = () => {
+    const next = !document.documentElement.classList.contains('dark');
+    applyTheme(next);
+    setIsDark(next);
+  };
 
   return (
     <button
       type="button"
-      onClick={() => setIsDark(!isDark)}
+      onClick={toggleTheme}
       className="rounded-md p-2 text-stone-600 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-800"
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
     >

@@ -14,9 +14,18 @@ module.exports = {
       },
       colors: {
         accent: {
-          DEFAULT: '#0d9488',
-          light: '#14b8a6',
-          dark: '#0f766e',
+          DEFAULT: '#0f766e',
+          50: '#f0fdfa',
+          100: '#ccfbf1',
+          200: '#99f6e4',
+          300: '#5eead4',
+          400: '#2dd4bf',
+          500: '#14b8a6',
+          600: '#0d9488',
+          700: '#0f766e',
+          800: '#115e59',
+          900: '#134e4a',
+          950: '#042f2e',
         },
         surface: {
           DEFAULT: '#fafaf9',
@@ -26,8 +35,8 @@ module.exports = {
       typography: ({ theme }) => ({
         DEFAULT: {
           css: {
-            '--tw-prose-links': theme('colors.accent.DEFAULT'),
-            '--tw-prose-invert-links': theme('colors.accent.light'),
+            '--tw-prose-links': theme('colors.accent.700'),
+            '--tw-prose-invert-links': theme('colors.accent.300'),
             maxWidth: 'none',
           },
         },

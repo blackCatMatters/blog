@@ -8,7 +8,8 @@ export interface ArticleCardProps {
   title: string;
   author?: string | null;
   date?: string | null;
-  time?: number | null;
+  isoDate?: string | null;
+  readingTime?: number | null;
   excerpt?: string | null;
   description?: string | null;
   tags?: readonly (string | null)[] | null;
@@ -22,7 +23,8 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
   title,
   author,
   date,
-  time,
+  isoDate,
+  readingTime,
   excerpt,
   description,
   tags,
@@ -32,42 +34,52 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
     ? getImage(featuredImage.childImageSharp)
     : null;
   const summary = description || excerpt;
+  const hasMeta = Boolean(author || date || readingTime);
 
   return (
-    <Link
-      to={`/article/${slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-teal-200 hover:shadow-md dark:border-stone-800 dark:bg-stone-900 dark:hover:border-teal-800"
-    >
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:border-accent-200 hover:shadow-md motion-safe:hover:-translate-y-0.5 dark:border-stone-800 dark:bg-stone-900 dark:hover:border-accent-800">
       {image && (
         <div className="aspect-[16/10] overflow-hidden">
           <GatsbyImage
             image={image}
-            alt={title}
-            className="h-full w-full transition duration-300 group-hover:scale-[1.02]"
+            alt=""
+            className="h-full w-full transition duration-300 motion-safe:group-hover:scale-[1.02]"
           />
         </div>
       )}
       <div className="flex flex-1 flex-col gap-3 p-5">
-        <TagList tags={tags} />
-        <h2 className="font-serif text-xl font-semibold leading-snug text-stone-900 dark:text-stone-50">
-          {title}
+        <TagList tags={tags} linked />
+        <h2 className="font-serif text-xl font-semibold leading-snug text-stone-900 group-hover:text-accent-800 dark:text-stone-50 dark:group-hover:text-accent-200">
+          <Link
+            to={`/article/${slug}`}
+            className="rounded-sm after:absolute after:inset-0"
+          >
+            {title}
+          </Link>
         </h2>
-        <p className="text-sm text-stone-500 dark:text-stone-400">
-          {author && <span>{author}</span>}
-          {date && (
-            <span>
-              {author ? ' · ' : ''}
-              {date}
-            </span>
-          )}
-          {time && <span> · {time} min read</span>}
-        </p>
+        {hasMeta && (
+          <p className="text-sm text-stone-500 dark:text-stone-400">
+            {author && <span>{author}</span>}
+            {date && (
+              <span>
+                {author ? ' · ' : null}
+                <time dateTime={isoDate ?? undefined}>{date}</time>
+              </span>
+            )}
+            {readingTime ? (
+              <span>
+                {author || date ? ' · ' : null}
+                {readingTime} min read
+              </span>
+            ) : null}
+          </p>
+        )}
         {summary && (
           <p className="line-clamp-3 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
             {summary}
           </p>
         )}
       </div>
-    </Link>
+    </article>
   );
 };

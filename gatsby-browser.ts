@@ -8,8 +8,8 @@ import './src/styles/global.css';
 export const onClientEntry = () => {
   const savedTheme = localStorage.getItem('theme');
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDark =
+    savedTheme === 'dark' || (savedTheme !== 'light' && prefersDark);
 
-  if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-    document.documentElement.classList.add('dark');
-  }
+  document.documentElement.classList.toggle('dark', isDark);
 };

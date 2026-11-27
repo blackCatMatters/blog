@@ -10,4 +10,28 @@
   body {
     @apply bg-surface text-stone-900 dark:bg-surface-dark dark:text-stone-100;
   }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-accent-700 dark:outline-accent-300;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold transition;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent-700 text-white hover:bg-accent-800 dark:bg-accent-600 dark:hover:bg-accent-500;
+  }
+
+  .btn-secondary {
+    @apply btn border border-stone-300 text-stone-700 hover:border-stone-400 hover:bg-stone-100 dark:border-stone-700 dark:text-stone-200 dark:hover:bg-stone-800;
+  }
 }

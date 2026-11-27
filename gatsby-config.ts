@@ -3,6 +3,7 @@ import type { GatsbyConfig } from 'gatsby';
 const siteUrl = 'https://blog.blackcatmatters.com';
 
 const config: GatsbyConfig = {
+  trailingSlash: 'always',
   siteMetadata: {
     title: 'BlackCatMatters',
     siteUrl,
@@ -12,7 +13,8 @@ const config: GatsbyConfig = {
     image: '/icons/icon-512x512.png',
     navigation: [
       { name: 'About', path: '/about' },
-      { name: 'Articles', path: '/article' },
+      { name: 'Articles', path: '/articles' },
+      { name: 'Tags', path: '/tags' },
     ],
   },
   graphqlTypegen: {
@@ -30,9 +32,9 @@ const config: GatsbyConfig = {
         short_name: 'BCM Blog',
         start_url: '/',
         background_color: '#fafaf9',
-        theme_color: '#0d9488',
+        theme_color: '#0f766e',
         display: 'minimal-ui',
-        icon: 'src/images/icon.png',
+        icon: 'src/images/cat.jpg',
       },
     },
     {
@@ -41,7 +43,6 @@ const config: GatsbyConfig = {
         name: 'images',
         path: './src/images/',
       },
-      __key: 'images',
     },
     {
       resolve: 'gatsby-source-filesystem',
@@ -55,21 +56,31 @@ const config: GatsbyConfig = {
       options: {
         extensions: ['.md', '.mdx'],
         gatsbyRemarkPlugins: [
-          'gatsby-remark-images',
+          {
+            resolve: 'gatsby-remark-images',
+            options: {
+              maxWidth: 1200,
+              quality: 75,
+              linkImagesToOriginal: false,
+              backgroundColor: 'transparent',
+            },
+          },
           'gatsby-remark-copy-linked-files',
         ],
       },
     },
-    'gatsby-plugin-sharp',
-    'gatsby-transformer-sharp',
     {
-      resolve: 'gatsby-source-filesystem',
+      resolve: 'gatsby-plugin-sharp',
       options: {
-        name: 'pages',
-        path: './src/pages/',
+        defaults: {
+          formats: ['auto', 'webp'],
+          quality: 75,
+          placeholder: 'blurred',
+          backgroundColor: 'transparent',
+        },
       },
-      __key: 'pages',
     },
+    'gatsby-transformer-sharp',
     {
       resolve: 'gatsby-plugin-robots-txt',
       options: {
@@ -88,6 +99,7 @@ const config: GatsbyConfig = {
                 title
                 description
                 siteUrl
+                site_url: siteUrl
                 author
               }
             }
@@ -108,6 +120,7 @@ const config: GatsbyConfig = {
                   edges: Array<{
                     node: {
                       excerpt: string;
+                      body: string;
                       frontmatter: {
                         title: string;
                         description?: string;
@@ -119,19 +132,25 @@ const config: GatsbyConfig = {
                 };
               };
             }) =>
-              allMdx.edges.map(({ node }) => ({
-                title: node.frontmatter.title,
-                description: node.frontmatter.description || node.excerpt,
-                date: node.frontmatter.date,
-                url: `${site.siteMetadata.siteUrl}/article/${node.frontmatter.slug}`,
-                guid: `${site.siteMetadata.siteUrl}/article/${node.frontmatter.slug}`,
-              })),
+              allMdx.edges.map(({ node }) => {
+                const url = `${site.siteMetadata.siteUrl}/article/${node.frontmatter.slug}/`;
+
+                return {
+                  title: node.frontmatter.title,
+                  description: node.frontmatter.description || node.excerpt,
+                  date: node.frontmatter.date,
+                  url,
+                  guid: url,
+                  custom_elements: [{ 'content:encoded': node.body }],
+                };
+              }),
             query: `
               {
                 allMdx(sort: { frontmatter: { date: DESC } }, limit: 100) {
                   edges {
                     node {
                       excerpt(pruneLength: 280)
+                      body
                       frontmatter {
                         title
                         description
@@ -149,11 +168,10 @@ const config: GatsbyConfig = {
         ],
       },
     },
-    'gatsby-plugin-typescript',
     {
       resolve: 'gatsby-plugin-offline',
       options: {
-        precachePages: ['/', '/about', '/article'],
+        precachePages: ['/', '/about', '/articles', '/tags'],
       },
     },
   ],
