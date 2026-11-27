@@ -1,11 +1,106 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[BlackCatMatters Blog]]></title><description><![CDATA[Stories from a woman in tech — web development, freelancing, career growth, and building software with clarity.]]></description><link>https://blog.blackcatmatters.com</link><generator>GatsbyJS</generator><lastBuildDate>Fri, 27 Nov 2026 14:37:19 GMT</lastBuildDate><author><![CDATA[Aude Falco]]></author><item><title><![CDATA[How to Start a Software Agency in 2025, A Guide to Automation and Efficiency]]></title><description><![CDATA[A practical guide to starting a software agency in 2025 — automation, lean operations, and building for efficiency from day one.]]></description><link>https://blog.blackcatmatters.com/article/my-sixth-blog-post/</link><guid isPermaLink="false">https://blog.blackcatmatters.com/article/my-sixth-blog-post/</guid><dc:creator><![CDATA[Aude Falco]]></dc:creator><pubDate>Sun, 29 Dec 2024 01:00:00 GMT</pubDate><content:encoded>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[BlackCatMatters Blog]]></title><description><![CDATA[Stories from a woman in tech — web development, freelancing, career growth, and building software with clarity.]]></description><link>https://blog.blackcatmatters.com</link><generator>GatsbyJS</generator><lastBuildDate>Fri, 27 Nov 2026 15:16:34 GMT</lastBuildDate><author><![CDATA[Aude Falco]]></author><item><title><![CDATA[When the agent is ready, WebMCP on a real booking site]]></title><description><![CDATA[What I learned registering WebMCP tools on moncontroletechnique.fr, so an agent can search, hold a slot, and fill a form, and payment and consent stay with the person.]]></description><link>https://blog.blackcatmatters.com/article/webmcp-on-a-booking-site/</link><guid isPermaLink="false">https://blog.blackcatmatters.com/article/webmcp-on-a-booking-site/</guid><dc:creator><![CDATA[Aude Falco]]></dc:creator><pubDate>Fri, 27 Nov 2026 01:00:00 GMT</pubDate><content:encoded>
+## The aim
+
+Last week I registered a set of tools on [moncontroletechnique.fr](https://www.moncontroletechnique.fr), the site where people in France book a contrôle technique. I was not trying to ship a chatbot inside the page. I wanted the site to already know how to help, so that the day an agent sits with the user, it can do the useful part of the job and stop where the person has to decide.
+
+That is the whole brief. When agents are ready, the site should be able to give the best service it can. Search, explain, hold a slot, fill what the person already said. Then hand the page back.
+
+[WebMCP](https://webmachinelearning.github.io/webmcp/) is how a page offers that help. It is a draft from the W3C Web Machine Learning Community Group, published as a Community Group Report, so it is early and it will move. Chrome documents the same API and is shipping it behind experimentation. A page that speaks it today is ready for the agents that will speak it tomorrow. A page that waits will be clicked through the DOM, slowly, and wrong.
+
+## What the page actually exposes
+
+WebMCP lets a web application register JavaScript functions as tools. Each tool has a name, a natural-language description, a JSON Schema for its input, and an `execute` function. The browser&apos;s agent discovers them on `document.modelContext`. The same page can also annotate ordinary form controls, which is enough when the task is &quot;type into this field.&quot; A booking flow is more than that. It holds a slot, opens the next page, refuses to overwrite what the person already typed, and has to know the difference between reading a price and cancelling an appointment. Those are tools.
+
+Chrome moved the entry point. `navigator.modelContext` was deprecated in Chrome 150 and removed in Chrome 152. The tools belong to the document, so the call is `document.modelContext.registerTool`. A small feature-detection fallback still covers older builds:
+
+```javascript
+const modelContext = document.modelContext || navigator.modelContext;
+```
+
+A read-only tool is small. This one only looks things up:
+
+```javascript
+await document.modelContext.registerTool({
+  name: &quot;search_centers&quot;,
+  description:
+    &quot;Search vehicle inspection centers in France near a city or a GPS position. Use this first when the user has not chosen a center.&quot;,
+  inputSchema: {
+    type: &quot;object&quot;,
+    properties: {
+      city: { type: &quot;string&quot;, description: &apos;French city name, e.g. &quot;Lyon&quot;.&apos; },
+      vehicleType: {
+        type: &quot;string&quot;,
+        enum: [&quot;car&quot;, &quot;moto&quot;, &quot;truck&quot;],
+      },
+    },
+    additionalProperties: false,
+  },
+  annotations: { readOnlyHint: true },
+  async execute(input) {
+    return searchCenters(input);
+  },
+});
+```
+
+The description is the part the model reads before it decides to call anything. I treated every description as product copy for an agent: the order of calls, the values it must not invent, and the sentence it must not say to the user.
+
+## Two kinds of tool
+
+The annotations tell an agent how careful to be. `readOnlyHint` means the tool only reads. `consequentialHint`, available since Chrome 154, means the action is significant in the real world: holding a slot, writing personal details, touching a card, cancelling a booking. The hint is a signal. It does not block the call by itself, and a browser that does not know the hint will not prompt. The page still has to enforce its own confirmation. I kept both.
+
+Four tools only read.
+
+- `search_centers` finds up to ten centers near a city or a GPS position, sorted by distance, without prices. Car, moto, or truck. Online booking is the default.
+- `get_center_details` returns the address, the phone, the rating, and the bookable services with their prices. The agent picks the service that matches the vehicle, and a contre-visite only when the person is coming back after a failed inspection.
+- `get_available_slots` lists free times from a date, in Europe/Paris, for up to seven days. `earliestTime` and `latestTime` keep the windows the person is actually free. A morning and an evening are two calls.
+- `get_inspection_info` answers &quot;how does this work?&quot; Frequency, the usual price range, the two-month contre-visite, the fine, how to prepare the car, the FAQ, official links. It does not search centers and it does not book. For prices, a department code (74, 75, 2A) returns that department&apos;s published average.
+
+Four tools change something, and each one carries `consequentialHint`.
+
+- `start_reservation` holds a slot returned by `get_available_slots` and opens the booking form. Without a date and a time, it opens the planning page so the person can pick. It never completes the booking.
+- `fill_customer_details` writes the name, email, phone, and optionally the vehicle, using only what the person gave or agreed to share. Fields they already typed stay as they are. Once the customer and the vehicle are filled, it opens the payment page.
+- `fill_card_payment` prefills the card form on that page. It never charges the card and never submits the payment.
+- `manage_appointment` looks up an existing appointment from the email and the reservation number, then cancels it, or cancels it and opens the center so the person can book another one. The site does not edit a date in place. A change is a cancellation followed by a new booking.
+
+The happy path is a sentence the descriptions repeat on purpose. Search, then details, then slots, then hold the slot, then fill the customer, then the card if the center takes one online. After that, tell the person to finish on the page. The appointment is booked when they have accepted the terms and confirmed or clicked Payer. Until a tool returns that the appointment was cancelled, the agent does not say that it was.
+
+## Confirmation, in the chat
+
+Every consequential tool takes an optional `confirmed` flag, and the first call leaves it out.
+
+When the browser can ask in the agent chat, the call continues if the person says yes. When it cannot, the tool returns `status: &quot;needs_confirmation&quot;` and a message. The agent shows that message and waits. A yes becomes a second call with the same parameters and `confirmed: true`. A no is `confirmed: false`. The flag is never set on their behalf, and they do not have to open the website to validate.
+
+Nothing is filled, held, or cancelled on the first call. For the card, the message may say the card type and the last four digits. It does not repeat the full number or the CVC. For an appointment, the agent repeats the site&apos;s refusal and stops: paid online, less than 24 hours before, already completed, or an email or number the site does not know. Cancellation is real only when the tool returns `deleted` or `cancelled_for_modification`.
+
+If the payment form is not on screen yet, `fill_card_payment` opens the confirmation page and asks to be called again with the same parameters. The agent does not guess its way across the navigation.
+
+## What I refused to let a tool do
+
+The schemas are strict on purpose. `additionalProperties: false`, enums for the payment type and the vehicle, patterns for a center slug, a service code, a date, a time, a French department. A tool that accepts a sentence where it needs `YYYY-MM-DD` will be called with a sentence.
+
+The values come from the person. Names, email, phone, vehicle, card number, expiry, CVC: only what they provided or explicitly approved sharing. The tool does not invent a phone number to get through a required field, and it does not complete a card from a brand and four digits.
+
+The card tool is the narrowest of the set. `paymentType` is `card` and nothing else. Other payment methods stay on the page for the person. Prefilling is not paying. They check the form, accept the terms, and click Payer.
+
+A slot returned by `get_available_slots` is a free time, not a booking. I wrote that into the description because it is the sentence an agent will otherwise say too early.
+
+## A tool list is a service design
+
+Writing the eight descriptions took longer than registering them. Each one had to answer the questions an agent actually has.
+
+Which tool comes first when the person has not chosen a center. What to do with no date (use today). How to cover a later week (call again from the day after the last returned date). Which service is the default, and which one is only for a failed inspection. What is still missing after a fill, so the agent can ask for it. Which limits of the product to repeat plainly, such as a modification that cancels and starts over.
+
+`get_inspection_info` is there because a lot of conversations are not bookings. Someone wants the fine, the delay for a contre-visite, or the list of points to check on the car before they drive to the center. Sending that person into `search_centers` would be a worse service. The topic enum (`essentials`, `steps`, `prepare`, `faq`, `prices`, and the guides people read most) keeps those answers short, and a follow-up call can go deeper when a guide has more.
+
+That split is the part I would repeat on the next site. Read tools for looking and explaining. Consequential tools for anything that holds, writes, cancels, or touches a card. Confirmation in the chat, with a message that is safe to show. The person keeps the last action: the terms, the payment, the decision to cancel.
+
+Agents will get better at clicking. A page that has already named its actions, in the order a good clerk would take them, will still give the better service. The tools are that clerk&apos;s script, written down before the agent arrives.
+</content:encoded></item><item><title><![CDATA[How to Start a Software Agency in 2025, A Guide to Automation and Efficiency]]></title><description><![CDATA[A practical guide to starting a software agency in 2025 — automation, lean operations, and building for efficiency from day one.]]></description><link>https://blog.blackcatmatters.com/article/my-sixth-blog-post/</link><guid isPermaLink="false">https://blog.blackcatmatters.com/article/my-sixth-blog-post/</guid><dc:creator><![CDATA[Aude Falco]]></dc:creator><pubDate>Sun, 29 Dec 2024 01:00:00 GMT</pubDate><content:encoded>
 ## Introduction
 
 The software industry in 2025 is rapidly evolving, with businesses seeking innovative and automated solutions to stay competitive. Starting a software agency today requires strategic planning, a focus on emerging technologies, and a clear understanding of client needs. This guide will walk you through the key steps to launch a software agency that focuses on automation, productized services, and cutting-edge tools like low-code platforms, Webflow, and AI.
 
 ### Step 1: Define Your Niche and Services
-
-![My profile photo](profile.jpg)
 
 Focus on Automation: Offer services that help businesses automate repetitive tasks, optimize workflows, or enhance productivity. Examples include chatbot solutions, data processing pipelines, and automated reporting tools.
 Productized Services: What Are Productized Services? These are pre-packaged offerings that can be tailored to client needs with minimal customization. Example: A chatbot template where only the prompts and branding are adjusted for each client. This saves development time while ensuring quality. Explore Low-Code and No-Code Tools: Platforms like Bubble, Airtable, or Make (formerly Integromat) allow you to build MVPs quickly and efficiently, enabling faster delivery and prototyping
@@ -52,8 +147,6 @@ The core of my setup is the MacBook Air M3 (mid-2024) with 24GB of memory. Its c
 
 ### Code Editor: Cursor
 
-![My profile photo](profile.jpg)
-
 For coding, I recently switched to Cursor, an AI-powered code editor, after years of using VS Code. Cursor feels like a partner in coding, offering helpful corrections and suggestions. While it’s incredibly useful, always double-check its input for accuracy.
 
 #### Extensions for Cursor
@@ -80,8 +173,6 @@ At this point in my career, I find myself reflecting on the path ahead and consi
 
 ## Which techniques?
 
-![My profile photo](profile.jpg)
-
 To sharpen my skills, I’ve been dedicating time to algorithm exercises and problem-solving techniques. It’s a challenging but rewarding process that forces me to think critically and push beyond my comfort zone. This preparation not only boosts my confidence for upcoming interviews but also enhances my overall approach to software development.
 
 ### To new opportunities
@@ -94,8 +185,6 @@ In 2021, like many others, I faced unexpected changes due to the global pandemic
 
 ## Freelancing
 
-![My profile photo](profile.jpg)
-
 Freelancing allowed me to dive into a variety of projects, not just building full-stack solutions but also offering end-user support. This combination of development and client-facing work gave me a deeper insight into how software impacts users directly, refining my approach to development.
 
 ### perfect transition
@@ -107,8 +196,6 @@ While the transition wasn’t always smooth, the freedom to manage my own time a
 Before stepping into the tech world, I began my career as an acoustic engineer. With a background in mathematics, holding both a degree and a master&apos;s, my initial path seemed clear. However, in 2016, I decided to make a bold career shift, enrolling in a two-year equivalent course with Access Code School, where I began my transformation into a developer.
 
 ## Paris a big bet
-
-![My profile photo](profile.jpg)
 
 After completing my studies, I moved to Paris and landed my first role as a JavaScript developer. The tech world moves fast, and I found myself constantly evolving with it. Learning to adapt to new frameworks and best practices became an exciting part of my daily life as I worked on front-end projects.
 
@@ -131,8 +218,6 @@ I hope you&apos;ll find this post to be a fun and engaging introduction to who I
 and what I have to offer. So, without further ado, let&apos;s get started!
 
 ## About Me
-
-![Black cat illustration](profile.jpg)
 
 Hey there, I&apos;m Aude Falco, a web developer and Javascript enthusiast from
 Paris, France. Over the years, I&apos;ve gained experience in a wide range of web technologies, including HTML, CSS,
