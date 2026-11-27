@@ -1,1 +1,153 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[BlackCatMatters Blog]]></title><description><![CDATA[Stories from a woman in tech — web development, freelancing, career growth, and building software with clarity.]]></description><link>http://github.com/dylang/node-rss</link><generator>GatsbyJS</generator><lastBuildDate>Mon, 31 Aug 2026 12:21:43 GMT</lastBuildDate><author><![CDATA[Aude Falco]]></author><item><title><![CDATA[How to Start a Software Agency in 2025, A Guide to Automation and Efficiency]]></title><description><![CDATA[A practical guide to starting a software agency in 2025 — automation, lean operations, and building for efficiency from day one.]]></description><link>https://blog.blackcatmatters.com/article/my-sixth-blog-post</link><guid isPermaLink="false">https://blog.blackcatmatters.com/article/my-sixth-blog-post</guid><dc:creator><![CDATA[Aude Falco]]></dc:creator><pubDate>Sun, 29 Dec 2024 01:00:00 GMT</pubDate></item><item><title><![CDATA[My Minimalist MacBook Setup, tools for Productivity and Simplicity]]></title><description><![CDATA[A minimalist MacBook setup focused on productivity — the apps, settings, and habits that keep my workflow simple and fast.]]></description><link>https://blog.blackcatmatters.com/article/my-fifth-blog-post</link><guid isPermaLink="false">https://blog.blackcatmatters.com/article/my-fifth-blog-post</guid><dc:creator><![CDATA[Aude Falco]]></dc:creator><pubDate>Sat, 28 Dec 2024 01:00:00 GMT</pubDate></item><item><title><![CDATA[Preparing for a Technical Interview, A Time for Introspection]]></title><description><![CDATA[How I prepare for technical interviews — reflection, practice, and the habits that help me show up with confidence.]]></description><link>https://blog.blackcatmatters.com/article/my-fourth-blog-post</link><guid isPermaLink="false">https://blog.blackcatmatters.com/article/my-fourth-blog-post</guid><dc:creator><![CDATA[Aude Falco]]></dc:creator><pubDate>Fri, 13 Sep 2024 01:00:00 GMT</pubDate></item><item><title><![CDATA[Embracing Freelancing, My 2021 Career Pivot]]></title><description><![CDATA[Why I chose freelancing in 2021, what changed in my career, and the mindset shift that made the pivot work.]]></description><link>https://blog.blackcatmatters.com/article/my-third-blog-post</link><guid isPermaLink="false">https://blog.blackcatmatters.com/article/my-third-blog-post</guid><dc:creator><![CDATA[Aude Falco]]></dc:creator><pubDate>Fri, 06 Sep 2024 01:00:00 GMT</pubDate></item><item><title><![CDATA[My Journey into Web Development]]></title><description><![CDATA[From curiosity to career — how I got into web development, the skills I built, and the path that brought me here.]]></description><link>https://blog.blackcatmatters.com/article/my-second-blog-post</link><guid isPermaLink="false">https://blog.blackcatmatters.com/article/my-second-blog-post</guid><dc:creator><![CDATA[Aude Falco]]></dc:creator><pubDate>Fri, 30 Aug 2024 01:00:00 GMT</pubDate></item><item><title><![CDATA[My First Blog Post]]></title><description><![CDATA[Why I started blogging and what you can expect from this space — personal stories, tech notes, and lessons learned along the way.]]></description><link>https://blog.blackcatmatters.com/article/my-first-blog-post</link><guid isPermaLink="false">https://blog.blackcatmatters.com/article/my-first-blog-post</guid><dc:creator><![CDATA[Aude Falco]]></dc:creator><pubDate>Fri, 23 Aug 2024 01:00:00 GMT</pubDate></item></channel></rss>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[BlackCatMatters Blog]]></title><description><![CDATA[Stories from a woman in tech — web development, freelancing, career growth, and building software with clarity.]]></description><link>https://blog.blackcatmatters.com</link><generator>GatsbyJS</generator><lastBuildDate>Fri, 27 Nov 2026 14:37:19 GMT</lastBuildDate><author><![CDATA[Aude Falco]]></author><item><title><![CDATA[How to Start a Software Agency in 2025, A Guide to Automation and Efficiency]]></title><description><![CDATA[A practical guide to starting a software agency in 2025 — automation, lean operations, and building for efficiency from day one.]]></description><link>https://blog.blackcatmatters.com/article/my-sixth-blog-post/</link><guid isPermaLink="false">https://blog.blackcatmatters.com/article/my-sixth-blog-post/</guid><dc:creator><![CDATA[Aude Falco]]></dc:creator><pubDate>Sun, 29 Dec 2024 01:00:00 GMT</pubDate><content:encoded>
+## Introduction
+
+The software industry in 2025 is rapidly evolving, with businesses seeking innovative and automated solutions to stay competitive. Starting a software agency today requires strategic planning, a focus on emerging technologies, and a clear understanding of client needs. This guide will walk you through the key steps to launch a software agency that focuses on automation, productized services, and cutting-edge tools like low-code platforms, Webflow, and AI.
+
+### Step 1: Define Your Niche and Services
+
+![My profile photo](profile.jpg)
+
+Focus on Automation: Offer services that help businesses automate repetitive tasks, optimize workflows, or enhance productivity. Examples include chatbot solutions, data processing pipelines, and automated reporting tools.
+Productized Services: What Are Productized Services? These are pre-packaged offerings that can be tailored to client needs with minimal customization. Example: A chatbot template where only the prompts and branding are adjusted for each client. This saves development time while ensuring quality. Explore Low-Code and No-Code Tools: Platforms like Bubble, Airtable, or Make (formerly Integromat) allow you to build MVPs quickly and efficiently, enabling faster delivery and prototyping
+
+### Step 2: Build a Strong Technical Foundation
+
+#### Code Reusability:
+
+Leverage reusable components and libraries to streamline development. For example, build modular blocks for common functionalities (e.g., user authentication, chatbots, or dashboards).
+
+#### ETL Systems:
+
+Many clients need to extract, transform, and load (ETL) data efficiently. Position yourself as an expert in building ETL pipelines to process data from multiple sources into actionable insights.
+
+### Step 3: Create Websites and Apps Efficiently in 2025
+
+Webflow for MVPs: Webflow is a powerful platform for quickly building websites with professional designs.
+Pros: Highly efficient, reduces time-to-market, and allows for rapid prototyping.
+Cons: Heavy reliance on a third-party service can pose risks, especially if the platform experiences downtime.
+Costs can escalate as the app scales, especially with more users or increased storage requirements.
+Recommendation: Use platforms like Webflow for MVPs or smaller projects. For long-term scalability, consider transitioning to a custom-built solution.
+
+### Step 4: Leverage AI Technologies
+
+AI continues to transform the software landscape. Incorporate AI into your services to offer innovative solutions such as:
+Chatbots and virtual assistants,
+Predictive analytics for business decisions,
+AI-driven automation for complex workflows.
+
+### Step 5: Finding and Retaining Clients
+
+Focus on a Niche: Solving specific problems for a targeted audience will make your services stand out. For example, you might specialize in automation for e-commerce or healthcare industries.
+Share Your Case Studies: Documenting successful projects is essential for gaining trust and credibility. Include clear results, client testimonials, and details on how your solution addressed their pain points.
+Proactively Network: Attend industry events, leverage LinkedIn, and participate in relevant online communities to connect with potential clients.
+
+### Conclusion
+
+Starting a software agency in 2025 is an exciting opportunity, especially when you focus on automation, efficient tools, and productized services. By leveraging modern technologies and targeting specific problems within a niche, you can position your agency for success. Remember, the key is to stay adaptable and always deliver value to your clients.
+</content:encoded></item><item><title><![CDATA[My Minimalist MacBook Setup, tools for Productivity and Simplicity]]></title><description><![CDATA[A minimalist MacBook setup focused on productivity — the apps, settings, and habits that keep my workflow simple and fast.]]></description><link>https://blog.blackcatmatters.com/article/my-fifth-blog-post/</link><guid isPermaLink="false">https://blog.blackcatmatters.com/article/my-fifth-blog-post/</guid><dc:creator><![CDATA[Aude Falco]]></dc:creator><pubDate>Sat, 28 Dec 2024 01:00:00 GMT</pubDate><content:encoded>
+## My MacBook Air M3, The Perfect Balance of Portability and Power
+
+If you’re looking for a lean and efficient workspace setup, I’m sharing my minimalist approach with a focus on tools that maximize productivity and simplicity. Whether you&apos;re coding, managing tasks, or controlling your Mac, this setup proves that you don’t need a lot to achieve great results.
+The core of my setup is the MacBook Air M3 (mid-2024) with 24GB of memory. Its combination of portability and power makes it ideal for my needs. I work with just one screen, which helps me focus by reducing distractions and avoiding multitasking. This approach forces me to stay intentional—one task at a time. My philosophy? Less is more. A minimalist setup is lean, simple, and portable, giving you everything you need without unnecessary clutter.
+
+### Code Editor: Cursor
+
+![My profile photo](profile.jpg)
+
+For coding, I recently switched to Cursor, an AI-powered code editor, after years of using VS Code. Cursor feels like a partner in coding, offering helpful corrections and suggestions. While it’s incredibly useful, always double-check its input for accuracy.
+
+#### Extensions for Cursor
+
+#### Vim Emulator
+
+Mastering Vim shortcuts was a challenge at first, but it’s been a game-changer. Vim allows you to navigate and edit your codebase effortlessly with just a few keystrokes. Once you learn the basics, it’s easy to stay in a flow state and improve productivity.
+
+#### Todo+ and TODO Highlight.
+
+These extensions help me manage tasks directly within my projects. With Todo+, I can: Create to-do lists. Mark tasks as started (with automatic start timestamps). Mark tasks as completed (with automatic end timestamps). This feature is invaluable for tracking time estimates and understanding how long tasks actually take, helping me refine my planning and productivity.
+
+#### Raycast: Master Control for Mac
+
+One tool I can’t live without is Raycast. It’s a powerful launcher that lets you control your entire Mac from one interface. Here’s what you can do with Raycast: Launch apps.Manage windows and system settings. Interact with apps like Cursor, ChatGPT, and Spotify through its extensive library of extensions—all from your keyboard. Raycast is my go-to tool for Mac productivity, offering a clean and intuitive interface that’s designed for efficiency.
+
+### Why Minimalism Works
+
+This setup shows that simplicity leads to productivity. A minimalist workspace saves time, reduces distractions, and fosters better focus. My tools are straightforward, but they do the job exceptionally well. Whether it’s coding with the best MacBook tools for developers, managing tasks in projects, or using the Raycast launcher for productivity, this setup covers all the essentials.
+</content:encoded></item><item><title><![CDATA[Preparing for a Technical Interview, A Time for Introspection]]></title><description><![CDATA[How I prepare for technical interviews — reflection, practice, and the habits that help me show up with confidence.]]></description><link>https://blog.blackcatmatters.com/article/my-fourth-blog-post/</link><guid isPermaLink="false">https://blog.blackcatmatters.com/article/my-fourth-blog-post/</guid><dc:creator><![CDATA[Aude Falco]]></dc:creator><pubDate>Fri, 13 Sep 2024 01:00:00 GMT</pubDate><content:encoded>
+## Introspection
+
+At this point in my career, I find myself reflecting on the path ahead and considering what’s next. As I explore new opportunities, preparing for technical interviews has become a key focus. The tech world is competitive, and mastering algorithms is essential to standing out during these interviews.
+
+## Which techniques?
+
+![My profile photo](profile.jpg)
+
+To sharpen my skills, I’ve been dedicating time to algorithm exercises and problem-solving techniques. It’s a challenging but rewarding process that forces me to think critically and push beyond my comfort zone. This preparation not only boosts my confidence for upcoming interviews but also enhances my overall approach to software development.
+
+### To new opportunities
+
+While I&apos;m still in a phase of introspection, the process of preparing for technical interviews is helping me clarify my next steps and ensuring that I’m ready for whatever opportunities may come my way.
+</content:encoded></item><item><title><![CDATA[Embracing Freelancing, My 2021 Career Pivot]]></title><description><![CDATA[Why I chose freelancing in 2021, what changed in my career, and the mindset shift that made the pivot work.]]></description><link>https://blog.blackcatmatters.com/article/my-third-blog-post/</link><guid isPermaLink="false">https://blog.blackcatmatters.com/article/my-third-blog-post/</guid><dc:creator><![CDATA[Aude Falco]]></dc:creator><pubDate>Fri, 06 Sep 2024 01:00:00 GMT</pubDate><content:encoded>
+## New turn
+
+In 2021, like many others, I faced unexpected changes due to the global pandemic. After being laid off from my role, I decided to take a leap into freelancing—a move I had always considered but never fully committed to. With my experience in full-stack development, I was ready to explore new opportunities on my own terms.
+
+## Freelancing
+
+![My profile photo](profile.jpg)
+
+Freelancing allowed me to dive into a variety of projects, not just building full-stack solutions but also offering end-user support. This combination of development and client-facing work gave me a deeper insight into how software impacts users directly, refining my approach to development.
+
+### perfect transition
+
+While the transition wasn’t always smooth, the freedom to manage my own time and the diversity of projects I encountered has been incredibly rewarding. Freelancing has helped me grow both as a developer and as a professional, opening up new possibilities I hadn’t considered before.
+</content:encoded></item><item><title><![CDATA[My Journey into Web Development]]></title><description><![CDATA[From curiosity to career — how I got into web development, the skills I built, and the path that brought me here.]]></description><link>https://blog.blackcatmatters.com/article/my-second-blog-post/</link><guid isPermaLink="false">https://blog.blackcatmatters.com/article/my-second-blog-post/</guid><dc:creator><![CDATA[Aude Falco]]></dc:creator><pubDate>Fri, 30 Aug 2024 01:00:00 GMT</pubDate><content:encoded>
+## The prep
+
+Before stepping into the tech world, I began my career as an acoustic engineer. With a background in mathematics, holding both a degree and a master&apos;s, my initial path seemed clear. However, in 2016, I decided to make a bold career shift, enrolling in a two-year equivalent course with Access Code School, where I began my transformation into a developer.
+
+## Paris a big bet
+
+![My profile photo](profile.jpg)
+
+After completing my studies, I moved to Paris and landed my first role as a JavaScript developer. The tech world moves fast, and I found myself constantly evolving with it. Learning to adapt to new frameworks and best practices became an exciting part of my daily life as I worked on front-end projects.
+
+### What&apos;s happening now?
+
+In the last two years, I felt the urge to expand my skill set. I transitioned into full-stack development, gaining expertise in both front-end and back-end technologies. This shift has allowed me to take on more diverse projects, leading to a more holistic understanding of software development.
+</content:encoded></item><item><title><![CDATA[My First Blog Post]]></title><description><![CDATA[Why I started blogging and what you can expect from this space — personal stories, tech notes, and lessons learned along the way.]]></description><link>https://blog.blackcatmatters.com/article/my-first-blog-post/</link><guid isPermaLink="false">https://blog.blackcatmatters.com/article/my-first-blog-post/</guid><dc:creator><![CDATA[Aude Falco]]></dc:creator><pubDate>Fri, 23 Aug 2024 01:00:00 GMT</pubDate><content:encoded>
+## Introduction
+
+Welcome to my first-ever blog post! I&apos;m excited to finally take the plunge and
+start sharing my thoughts, experiences, and ideas with the world. I&apos;ve been
+following blogs for years and have always been inspired by the amazing content
+and community that exists in the blogosphere. Now, it&apos;s my turn to join the
+conversation and contribute my own voice to the mix.
+
+In this post, I&apos;ll be introducing myself, sharing my motivation for starting a
+blog, and giving you a preview of the types of content you can expect to see
+from me in the future. Whether you&apos;re a seasoned blogger or a first-time reader,
+I hope you&apos;ll find this post to be a fun and engaging introduction to who I am
+and what I have to offer. So, without further ado, let&apos;s get started!
+
+## About Me
+
+![Black cat illustration](profile.jpg)
+
+Hey there, I&apos;m Aude Falco, a web developer and Javascript enthusiast from
+Paris, France. Over the years, I&apos;ve gained experience in a wide range of web technologies, including HTML, CSS,
+and JavaScript, and I&apos;m always looking for new and innovative ways to create
+amazing web experiences.
+
+### Why I started this blog
+
+I started this blog as a way to share my knowledge and experiences with other
+developers, enthusiasts, and beginners alike. I believe that the best way to
+learn is by doing, and my hope is to inspire others to dive in and start
+building amazing things on the web.
+
+### What I like doing in my spare time
+
+When I&apos;m not coding or writing about web development, you can find me playing music, sometimes composing. Thanks for checking out my
+blog, and I can&apos;t wait to share more with you!
+</content:encoded></item></channel></rss>
