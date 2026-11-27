@@ -39,11 +39,13 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:border-accent-200 hover:shadow-md motion-safe:hover:-translate-y-0.5 dark:border-stone-800 dark:bg-stone-900 dark:hover:border-accent-800">
       {image && (
-        <div className="aspect-[16/10] overflow-hidden">
+        <div className="relative aspect-video overflow-hidden bg-stone-950">
           <GatsbyImage
             image={image}
             alt=""
-            className="h-full w-full transition duration-300 motion-safe:group-hover:scale-[1.02]"
+            className="!absolute inset-0 h-full w-full transition duration-300 motion-safe:group-hover:scale-[1.02]"
+            objectFit="cover"
+            objectPosition="50% 50%"
           />
         </div>
       )}

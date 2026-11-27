@@ -20,7 +20,7 @@ const BlogPostTemplate: React.FC<PageProps<Queries.BlogPostQuery>> = ({
     : null;
 
   return (
-    <PageLayout image={featuredImage} heroSize="compact">
+    <PageLayout image={featuredImage} imageAlt="" heroSize="frame">
       <ProseContent>
         <header className="not-prose mb-10 border-b border-stone-200 pb-8 dark:border-stone-800">
           <TagList tags={frontmatter?.tags} linked />
